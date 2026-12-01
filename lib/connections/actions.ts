@@ -59,7 +59,7 @@ export async function createConnection(formData: FormData) {
     .select('id')
     .eq('user_id', user.id)
     .eq('connected_user_id', validated.data.connected_user_id)
-    .single();
+    .maybeSingle();
 
   if (existing) {
     return { error: { _form: ['Connection already exists'] } };

@@ -43,12 +43,15 @@ export async function updateConsent(formData: FormData) {
 
   const { error } = await supabase
     .from('user_consents')
-    .upsert({
-      user_id: user.id,
-      consent_type: validated.data.consent_type,
-      policy_version: validated.data.policy_version,
-      ...updateData,
-    });
+    .upsert(
+      {
+        user_id: user.id,
+        consent_type: validated.data.consent_type,
+        policy_version: validated.data.policy_version,
+        ...updateData,
+      },
+      { onConflict: 'user_id,consent_type,policy_version' }
+    );
 
   if (error) {
     return { error: error.message };

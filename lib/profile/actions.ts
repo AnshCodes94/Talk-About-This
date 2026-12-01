@@ -10,7 +10,7 @@ export async function getProfile(userId: string) {
     .from('profiles')
     .select('*')
     .eq('user_id', userId)
-    .single();
+    .maybeSingle();
 
   if (error) {
     return { error: error.message };
@@ -46,11 +46,14 @@ export async function updateProfile(formData: FormData) {
 
   const { error } = await supabase
     .from('profiles')
-    .upsert({
-      user_id: user.id,
-      ...validated.data,
-      updated_at: new Date().toISOString(),
-    });
+    .upsert(
+      {
+        user_id: user.id,
+        ...validated.data,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'user_id' }
+    );
 
   if (error) {
     return { error: error.message };

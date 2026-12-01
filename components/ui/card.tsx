@@ -8,7 +8,9 @@ const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={clsx('rounded-lg border bg-card text-card-foreground shadow-sm', className)}
+      className={twMerge(
+        clsx('rounded-2xl border border-border/80 bg-card text-card-foreground shadow-soft', className)
+      )}
       {...props}
     />
   )
@@ -24,7 +26,7 @@ CardHeader.displayName = 'CardHeader';
 
 const CardTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>(
   ({ className, ...props }, ref) => (
-    <h3 ref={ref} className={clsx('text-2xl font-semibold leading-none tracking-tight', className)} {...props} />
+    <h3 ref={ref} className={clsx('font-display text-2xl font-semibold leading-none tracking-tight', className)} {...props} />
   )
 );
 CardTitle.displayName = 'CardTitle';

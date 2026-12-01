@@ -19,17 +19,19 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={textareaId} className="block text-sm font-medium text-foreground mb-1.5">
+          <label htmlFor={textareaId} className="mb-1.5 block text-sm font-medium text-foreground">
             {label}
           </label>
         )}
         <textarea
           ref={ref}
           id={textareaId}
-          className={clsx(
-            'flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
-            error && 'border-destructive focus-visible:ring-destructive',
-            className
+          className={twMerge(
+            clsx(
+              'flex min-h-[80px] w-full rounded-xl border border-input bg-background/70 px-3 py-2 text-sm text-foreground shadow-sm transition-all duration-200 placeholder:text-muted-foreground focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50',
+              error && 'border-destructive focus-visible:ring-destructive/40',
+              className
+            )
           )}
           aria-invalid={error ? 'true' : 'false'}
           aria-describedby={clsx(errorId, hintId)}
