@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 const SYSTEM_PROMPT = `You are a helpful assistant that generates conversation starters for people meeting for the first time.
 Given two users' profiles and interests, generate 3-5 natural, engaging conversation starters.
-Return ONLY a JSON array of strings. No markdown, no explanations.`;
+Return ONLY JSON in the form {"starters": ["...", "..."]}. No markdown, no explanations.`;
 
 const FALLBACK_STARTERS = [
   "What's something you're really passionate about?",
@@ -15,6 +15,20 @@ const FALLBACK_STARTERS = [
   "What's a cause or issue you care deeply about?",
   "If you could have dinner with anyone, living or dead, who would it be?",
 ];
+
+function extractStarters(parsed: unknown): string[] {
+  const candidate = Array.isArray(parsed)
+    ? parsed
+    : parsed && typeof parsed === 'object'
+      ? Object.values(parsed as Record<string, unknown>).find(Array.isArray)
+      : undefined;
+
+  const starters = candidate?.filter((item): item is string => typeof item === 'string') ?? [];
+  if (starters.length === 0) {
+    throw new Error('Invalid AI response format');
+  }
+  return starters.slice(0, 5);
+}
 
 export async function POST(request: Request) {
   const supabase = createServerSupabaseClient();
@@ -92,11 +106,7 @@ Generate 3-5 natural conversation starters for User A to use when meeting User B
 
     const data = await response.json();
     const content = data.choices[0]?.message?.content;
-    const starters = JSON.parse(content);
-
-    if (!Array.isArray(starters)) {
-      throw new Error('Invalid AI response format');
-    }
+    const starters = extractStarters(typeof content === 'string' ? JSON.parse(content) : content);
 
     await supabase
       .from('connections')

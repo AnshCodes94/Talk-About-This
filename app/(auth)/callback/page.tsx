@@ -13,8 +13,17 @@ function CallbackContent() {
   useEffect(() => {
     async function handleCallback() {
       const code = searchParams.get('code');
+      const authError = searchParams.get('error') || searchParams.get('error_code');
       const rawNext = searchParams.get('next') || '/dashboard';
       const next = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/dashboard';
+
+      if (authError) {
+        toast.error(
+          searchParams.get('error_description') || 'This link is invalid or has expired. Please try again.'
+        );
+        router.push('/login');
+        return;
+      }
 
       if (code) {
         const supabase = createClient();

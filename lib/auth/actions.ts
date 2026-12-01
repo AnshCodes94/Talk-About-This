@@ -7,7 +7,7 @@ import { signUpSchema, signInSchema, forgotPasswordSchema, resetPasswordSchema }
 import { revalidatePath } from 'next/cache';
 
 function getAppUrl() {
-  return process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+  return (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
 }
 
 export async function signUp(formData: FormData) {

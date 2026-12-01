@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -156,7 +157,14 @@ export default function ConnectionsPage() {
                     <div className="flex gap-4">
                       <div className="h-16 w-16 rounded-full bg-muted/50 flex-shrink-0 overflow-hidden">
                         {profile?.avatar_url ? (
-                          <img src={profile.avatar_url} alt="" className="h-full w-full object-cover" />
+                          <Image
+                            src={profile.avatar_url}
+                            alt=""
+                            width={64}
+                            height={64}
+                            unoptimized
+                            className="h-full w-full object-cover"
+                          />
                         ) : (
                           <Heart className="h-8 w-8 text-muted-foreground mx-auto my-4" />
                         )}
