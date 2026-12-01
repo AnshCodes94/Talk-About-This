@@ -1,22 +1,20 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Cookie, Shield, Brain, BarChart, Settings } from 'lucide-react';
+import { SiteHeader } from '@/components/layout/site-header';
+import { SiteFooter } from '@/components/layout/site-footer';
 
 export default function CookiesPage() {
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-xl font-bold">CommonGround</h1>
-          <nav className="flex items-center gap-4">
-            <a href="/" className="text-sm font-medium hover:underline">Home</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
-      <main className="container mx-auto px-4 py-12 max-w-4xl">
+      <main className="container mx-auto max-w-4xl px-4 py-16">
         <div className="mb-12 text-center">
-          <h1 className="text-4xl font-bold mb-4 flex items-center justify-center gap-2">
-            <Cookie className="h-8 w-8" /> Cookie Policy
+          <h1 className="mb-4 flex items-center justify-center gap-3 text-4xl font-bold">
+            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-violet/15 to-brand-cyan/15 text-primary ring-1 ring-primary/15">
+              <Cookie className="h-6 w-6" />
+            </span>
+            <span className="text-gradient">Cookie Policy</span>
           </h1>
           <p className="text-muted-foreground text-lg">Last updated: December 2024</p>
         </div>
@@ -171,11 +169,7 @@ export default function CookiesPage() {
         </div>
       </main>
 
-      <footer className="border-t py-8">
-        <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          <p>© 2024 CommonGround. <a href="/privacy" className="underline">Privacy</a> · <a href="/terms" className="underline">Terms</a> · <a href="/cookies" className="underline">Cookies</a></p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

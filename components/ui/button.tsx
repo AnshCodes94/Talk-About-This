@@ -38,12 +38,20 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       icon: 'h-10 w-10',
     };
 
-    const Comp = asChild ? Slot : 'button';
+    const classes = clsx(baseStyles, variants[variant], sizes[size], className);
+
+    if (asChild) {
+      return (
+        <Slot ref={ref} className={classes} {...props}>
+          {children}
+        </Slot>
+      );
+    }
 
     return (
-      <Comp
+      <button
         ref={ref}
-        className={clsx(baseStyles, variants[variant], sizes[size], className)}
+        className={classes}
         disabled={disabled || loading}
         {...props}
       >
@@ -54,7 +62,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           </svg>
         )}
         {children}
-      </Comp>
+      </button>
     );
   }
 );

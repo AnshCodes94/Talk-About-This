@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import type { ComponentType } from 'react';
 import {
   ArrowRight,
   Brain,
@@ -15,6 +14,7 @@ import {
   ShieldCheck,
   Sparkles,
   Users,
+  type LucideIcon,
 } from 'lucide-react';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
@@ -174,7 +174,7 @@ const steps = [
 ];
 
 const features: {
-  icon: ComponentType<{ className?: string }>;
+  icon: LucideIcon;
   title: string;
   description: string;
   span: string;

@@ -1,15 +1,14 @@
 import { createServerSupabaseClient, getUser } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import type { ComponentType } from 'react';
-import { ArrowRight, Compass, Heart, Shield, Sparkles, User } from 'lucide-react';
+import { ArrowRight, Compass, Heart, Shield, Sparkles, User, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Reveal } from '@/components/layout/reveal';
 
 export const dynamic = 'force-dynamic';
 
-const quickActions: { href: string; icon: ComponentType<{ className?: string }>; title: string; description: string }[] = [
+const quickActions: { href: string; icon: LucideIcon; title: string; description: string }[] = [
   { href: '/onboarding', icon: Sparkles, title: 'Complete onboarding', description: 'Set up your profile and interests' },
   { href: '/profile', icon: User, title: 'Edit profile', description: 'Update what others see' },
   { href: '/settings/privacy', icon: Shield, title: 'Privacy settings', description: 'Control your visibility' },
