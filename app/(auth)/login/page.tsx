@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import { Loader2, Lock, Mail, Eye, EyeOff, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 
 function LoginForm() {
@@ -40,9 +40,12 @@ function LoginForm() {
   }
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-full border-border/70 bg-card/80 shadow-elevated backdrop-blur">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl">Welcome Back</CardTitle>
+        <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-brand-violet via-brand-fuchsia to-brand-cyan text-white shadow-lg shadow-primary/30">
+          <Sparkles className="h-5 w-5" />
+        </div>
+        <CardTitle className="text-2xl">Welcome back</CardTitle>
         <CardDescription>Sign in to your CommonGround account</CardDescription>
       </CardHeader>
       <CardContent>
@@ -50,7 +53,7 @@ function LoginForm() {
           <div>
             <Label htmlFor="email">Email</Label>
             <div className="relative mt-1.5">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="email"
                 name="email"
@@ -67,10 +70,12 @@ function LoginForm() {
           <div>
             <div className="flex items-center justify-between">
               <Label htmlFor="password">Password</Label>
-              <Link href="/forgot-password" className="text-sm text-primary hover:underline">Forgot password?</Link>
+              <Link href="/forgot-password" className="text-sm text-primary hover:underline">
+                Forgot password?
+              </Link>
             </div>
             <div className="relative mt-1.5">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="password"
                 name="password"
@@ -83,7 +88,7 @@ function LoginForm() {
               />
               <button
                 type="button"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
                 onClick={() => setShowPassword(!showPassword)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
@@ -93,7 +98,9 @@ function LoginForm() {
           </div>
 
           {errors._form && (
-            <p className="text-sm text-destructive text-center" role="alert">{errors._form[0]}</p>
+            <p className="text-center text-sm text-destructive" role="alert">
+              {errors._form[0]}
+            </p>
           )}
 
           <Button type="submit" className="w-full" size="lg" loading={isLoading}>
@@ -102,20 +109,29 @@ function LoginForm() {
         </form>
       </CardContent>
       <CardFooter className="flex flex-col gap-4">
-        <p className="text-sm text-muted-foreground text-center">
-          Don&apos;t have an account? <Link href="/signup" className="text-primary font-medium hover:underline">Sign up</Link>
+        <p className="text-center text-sm text-muted-foreground">
+          Don&apos;t have an account?{' '}
+          <Link href="/signup" className="font-medium text-primary hover:underline">
+            Sign up
+          </Link>
         </p>
       </CardFooter>
     </Card>
   );
 }
 
+function AuthFallback() {
+  return (
+    <div className="flex items-center justify-center py-12">
+      <Loader2 className="h-6 w-6 animate-spin text-primary" />
+    </div>
+  );
+}
+
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-muted/30 px-4">
-      <Suspense fallback={<div>Loading...</div>}>
-        <LoginForm />
-      </Suspense>
-    </div>
+    <Suspense fallback={<AuthFallback />}>
+      <LoginForm />
+    </Suspense>
   );
 }
