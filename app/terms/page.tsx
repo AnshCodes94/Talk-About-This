@@ -86,7 +86,7 @@ export default function TermsPage() {
               <ul className="space-y-2 list-disc list-inside">
                 <li>You retain ownership of content you post</li>
                 <li>You grant us a license to display your profile content to other users per your visibility settings</li>
-                <li>You may not copy other users' content without permission</li>
+                <li>You may not copy other users&apos; content without permission</li>
                 <li>Our platform code, design, and trademarks remain our property</li>
               </ul>
             </CardContent>
@@ -159,7 +159,7 @@ export default function TermsPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <ul className="space-y-2 list-disc list-inside">
-                <li>Service provided "as is" without warranties</li>
+                <li>Service provided &quot;as is&quot; without warranties</li>
                 <li>We are not liable for user interactions or meetings</li>
                 <li>AI-generated content may be inaccurate</li>
                 <li>Maximum liability limited to fees paid (if any)</li>

@@ -1,8 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { updateProfile, getProfile, getUserInterests, updateUserInterests, getAllInterests } from '@/lib/profile/actions';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -14,7 +12,6 @@ import { toast } from 'sonner';
 import { Loader2, Save, Tag, User, Mail, Eye, EyeOff } from 'lucide-react';
 
 export default function ProfilePage() {
-  const router = useRouter();
   const [profile, setProfile] = useState<{
     display_name: string;
     bio: string;
@@ -43,7 +40,20 @@ export default function ProfilePage() {
 
       if (profileRes.ok) {
         const data = await profileRes.json();
-        setProfile(data.data);
+        setProfile(
+          data.data || {
+            display_name: '',
+            bio: '',
+            avatar_url: '',
+            is_discoverable: false,
+            show_display_name: false,
+            show_bio: false,
+            show_interests: false,
+            show_activity: false,
+            ai_personalization_consent: false,
+            analytics_consent: false,
+          }
+        );
       }
       if (interestsRes.ok) {
         const data = await interestsRes.json();
@@ -60,20 +70,29 @@ export default function ProfilePage() {
     }
   }
 
+  useEffect(() => {
+    loadData();
+  }, []);
+
   async function handleProfileSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!profile) return;
     setIsSaving(true);
 
-    const formData = new FormData(e.currentTarget);
     const res = await fetch('/api/profile', {
       method: 'PATCH',
-      body: formData,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        display_name: profile.display_name || '',
+        bio: profile.bio || '',
+        avatar_url: profile.avatar_url || '',
+      }),
     });
 
     if (res.ok) {
       toast.success('Profile updated');
       const data = await res.json();
-      setProfile(data.data);
+      if (data.data) setProfile(data.data);
     } else {
       toast.error('Failed to update profile');
     }
@@ -84,10 +103,10 @@ export default function ProfilePage() {
     e.preventDefault();
     setIsSaving(true);
 
-    const formData = new FormData(e.currentTarget);
     const res = await fetch('/api/profile/interests', {
       method: 'PATCH',
-      body: formData,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ interest_ids: interests }),
     });
 
     if (res.ok) {
@@ -102,18 +121,27 @@ export default function ProfilePage() {
 
   async function handleVisibilitySubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!profile) return;
     setIsSaving(true);
 
-    const formData = new FormData(e.currentTarget);
     const res = await fetch('/api/profile', {
       method: 'PATCH',
-      body: formData,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        is_discoverable: profile.is_discoverable,
+        show_display_name: profile.show_display_name,
+        show_bio: profile.show_bio,
+        show_interests: profile.show_interests,
+        show_activity: profile.show_activity,
+        ai_personalization_consent: profile.ai_personalization_consent,
+        analytics_consent: profile.analytics_consent,
+      }),
     });
 
     if (res.ok) {
       toast.success('Visibility settings updated');
       const data = await res.json();
-      setProfile(data.data);
+      if (data.data) setProfile(data.data);
     } else {
       toast.error('Failed to update visibility settings');
     }
@@ -189,6 +217,7 @@ export default function ProfilePage() {
                     id="display_name"
                     name="display_name"
                     value={profile.display_name || ''}
+                    onChange={(e) => setProfile({ ...profile, display_name: e.target.value })}
                     placeholder="Your name"
                     maxLength={50}
                   />
@@ -200,6 +229,7 @@ export default function ProfilePage() {
                     id="bio"
                     name="bio"
                     value={profile.bio || ''}
+                    onChange={(e) => setProfile({ ...profile, bio: e.target.value })}
                     placeholder="Tell us about yourself..."
                     maxLength={500}
                     rows={4}
@@ -212,6 +242,7 @@ export default function ProfilePage() {
                     id="avatar_url"
                     name="avatar_url"
                     value={profile.avatar_url || ''}
+                    onChange={(e) => setProfile({ ...profile, avatar_url: e.target.value })}
                     placeholder="https://example.com/avatar.png"
                   />
                 </div>

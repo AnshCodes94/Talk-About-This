@@ -170,17 +170,3 @@ CREATE POLICY "Users can view own blocks" ON blocks
 -- Users can delete their own blocks
 CREATE POLICY "Users can delete own blocks" ON blocks
   FOR DELETE USING (auth.uid() = blocker_id);
-
--- Helper function to check if user is admin
-CREATE OR REPLACE FUNCTION is_admin()
-RETURNS BOOLEAN AS $$
-BEGIN
-  RETURN (
-    SELECT EXISTS (
-      SELECT 1 FROM profiles
-      WHERE user_id = auth.uid()
-      AND (display_name = 'admin' OR bio = 'admin') -- Placeholder, use proper admin table in production
-    )
-  );
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;

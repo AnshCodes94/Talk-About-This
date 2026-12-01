@@ -1,9 +1,11 @@
-import { getUser } from '@/lib/supabase/server';
+import { createServerSupabaseClient, getUser } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { User, Sparkles, Users, ArrowRight, Settings, Plus } from 'lucide-react';
+import { User, Sparkles, Users, ArrowRight, Settings, Plus, LogOut } from 'lucide-react';
+
+export const dynamic = 'force-dynamic';
 
 export default async function DashboardPage() {
   const user = await getUser();
@@ -12,18 +14,36 @@ export default async function DashboardPage() {
     redirect('/login');
   }
 
+  const supabase = createServerSupabaseClient();
+  const { count: connectionsCount } = await supabase
+    .from('connections')
+    .select('*', { count: 'exact', head: true })
+    .eq('user_id', user.id);
+
+  const count = connectionsCount || 0;
+
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-xl font-bold">CommonGround</h1>
+          <Link href="/dashboard" className="text-xl font-bold">
+            CommonGround
+          </Link>
           <nav className="flex items-center gap-4">
-            <Link href="/settings" className="text-sm font-medium hover:underline">
-              <Settings className="h-4 w-4 inline mr-1" /> Settings
+            <Link href="/discover" className="text-sm font-medium hover:underline">
+              Discover
             </Link>
-            <Button variant="ghost" size="sm" asChild>
-              <Link href="/api/auth/signout">Sign Out</Link>
-            </Button>
+            <Link href="/connections" className="text-sm font-medium hover:underline">
+              Connections
+            </Link>
+            <Link href="/settings" className="text-sm font-medium hover:underline inline-flex items-center">
+              <Settings className="h-4 w-4 mr-1" /> Settings
+            </Link>
+            <form action="/api/auth/signout" method="POST">
+              <Button variant="ghost" size="sm" type="submit">
+                <LogOut className="h-4 w-4 mr-1" /> Sign Out
+              </Button>
+            </form>
           </nav>
         </div>
       </header>
@@ -44,9 +64,16 @@ export default async function DashboardPage() {
                 </Button>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground mb-4">You have no saved connections yet.</p>
+                <p className="text-muted-foreground mb-4">
+                  {count === 0
+                    ? 'You have no saved connections yet.'
+                    : `You have ${count} saved ${count === 1 ? 'connection' : 'connections'}.`}
+                </p>
                 <Button asChild>
-                  <Link href="/discover"><Sparkles className="h-4 w-4 mr-2" /> Discover People</Link>
+                  <Link href={count === 0 ? '/discover' : '/connections'}>
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    {count === 0 ? 'Discover People' : 'Manage Connections'}
+                  </Link>
                 </Button>
               </CardContent>
             </Card>

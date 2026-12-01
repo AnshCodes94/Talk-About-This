@@ -1,7 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-import { getUser } from '@/lib/supabase/server';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -31,6 +30,10 @@ export default function SecuritySettingsPage() {
       setIsLoading(false);
     }
   }
+
+  useEffect(() => {
+    loadUser();
+  }, []);
 
   async function handleSignOutAll() {
     setIsSigningOutAll(true);

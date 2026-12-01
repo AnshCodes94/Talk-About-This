@@ -14,7 +14,8 @@ import { toast } from 'sonner';
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirect = searchParams.get('redirect') || '/dashboard';
+  const rawRedirect = searchParams.get('redirect') || '/dashboard';
+  const redirect = rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') ? rawRedirect : '/dashboard';
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string[]>>({});
@@ -77,7 +78,7 @@ function LoginForm() {
                 placeholder="••••••••"
                 className="pl-10 pr-10"
                 autoComplete="current-password"
-                error={errors.password?.[0] || errors._form?.[0]}
+                error={errors.password?.[0]}
                 required
               />
               <button
@@ -102,7 +103,7 @@ function LoginForm() {
       </CardContent>
       <CardFooter className="flex flex-col gap-4">
         <p className="text-sm text-muted-foreground text-center">
-          Don't have an account? <Link href="/signup" className="text-primary font-medium hover:underline">Sign up</Link>
+          Don&apos;t have an account? <Link href="/signup" className="text-primary font-medium hover:underline">Sign up</Link>
         </p>
       </CardFooter>
     </Card>

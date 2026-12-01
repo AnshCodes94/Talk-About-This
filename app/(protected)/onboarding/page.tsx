@@ -1,8 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { updateProfile, updateUserInterests, getAllInterests } from '@/lib/profile/actions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -47,14 +46,22 @@ export default function OnboardingPage() {
     }
   }
 
+  useEffect(() => {
+    loadInterests();
+  }, []);
+
   async function handleProfileSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setIsSaving(true);
 
-    const formData = new FormData(e.currentTarget);
     const res = await fetch('/api/profile', {
       method: 'PATCH',
-      body: formData,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        display_name: profile.display_name,
+        bio: profile.bio,
+        avatar_url: profile.avatar_url,
+      }),
     });
 
     if (res.ok) {
@@ -70,10 +77,10 @@ export default function OnboardingPage() {
     e.preventDefault();
     setIsSaving(true);
 
-    const formData = new FormData(e.currentTarget);
     const res = await fetch('/api/profile/interests', {
       method: 'PATCH',
-      body: formData,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ interest_ids: interests }),
     });
 
     if (res.ok) {
@@ -89,10 +96,18 @@ export default function OnboardingPage() {
     e.preventDefault();
     setIsSaving(true);
 
-    const formData = new FormData(e.currentTarget);
     const res = await fetch('/api/profile', {
       method: 'PATCH',
-      body: formData,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        is_discoverable: profile.is_discoverable,
+        show_display_name: profile.show_display_name,
+        show_bio: profile.show_bio,
+        show_interests: profile.show_interests,
+        show_activity: profile.show_activity,
+        ai_personalization_consent: profile.ai_personalization_consent,
+        analytics_consent: profile.analytics_consent,
+      }),
     });
 
     if (res.ok) {

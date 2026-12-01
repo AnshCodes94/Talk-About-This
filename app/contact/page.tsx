@@ -18,7 +18,7 @@ export default function ContactPage() {
           <h1 className="text-4xl font-bold mb-4 flex items-center justify-center gap-2">
             <Mail className="h-8 w-8" /> Contact Us
           </h1>
-          <p className="text-muted-foreground text-lg">We'd love to hear from you.</p>
+          <p className="text-muted-foreground text-lg">We&apos;d love to hear from you.</p>
         </div>
 
         <div className="space-y-8">

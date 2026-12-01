@@ -1,7 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-import { getPrivacySettings, updateConsent } from '@/lib/privacy/actions';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
@@ -50,6 +49,10 @@ export default function PrivacySettingsPage() {
     }
   }
 
+  useEffect(() => {
+    loadData();
+  }, []);
+
   async function handleConsentChange(consentType: string, accepted: boolean) {
     setIsSaving(true);
     try {
@@ -90,12 +93,19 @@ export default function PrivacySettingsPage() {
 
   async function handleVisibilitySubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!settings) return;
     setIsSaving(true);
     try {
-      const formData = new FormData(e.currentTarget);
       const res = await fetch('/api/profile', {
         method: 'PATCH',
-        body: formData,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          is_discoverable: settings.is_discoverable,
+          show_display_name: settings.show_display_name,
+          show_bio: settings.show_bio,
+          show_interests: settings.show_interests,
+          show_activity: settings.show_activity,
+        }),
       });
 
       if (res.ok) {

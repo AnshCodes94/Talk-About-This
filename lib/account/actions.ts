@@ -1,6 +1,7 @@
 'use server';
 
 import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { createAdminSupabaseClient } from '@/lib/supabase/admin';
 import { redirect } from 'next/navigation';
 
 export async function exportUserData() {
@@ -45,7 +46,8 @@ export async function deleteAccount() {
     return { error: 'Not authenticated' };
   }
 
-  const { error } = await supabase.auth.admin.deleteUser(user.id);
+  const adminClient = createAdminSupabaseClient();
+  const { error } = await adminClient.auth.admin.deleteUser(user.id);
 
   if (error) {
     return { error: error.message };

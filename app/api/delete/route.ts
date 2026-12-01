@@ -1,4 +1,5 @@
 import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { createAdminSupabaseClient } from '@/lib/supabase/admin';
 import { NextResponse } from 'next/server';
 
 export async function POST() {
@@ -9,11 +10,20 @@ export async function POST() {
     return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
   }
 
-  const { error } = await supabase.auth.admin.deleteUser(user.id);
+  try {
+    const adminClient = createAdminSupabaseClient();
+    const { error } = await adminClient.auth.admin.deleteUser(user.id);
 
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    await supabase.auth.signOut();
+    return NextResponse.json({ success: 'Account deleted' });
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : 'Failed to delete account' },
+      { status: 500 }
+    );
   }
-
-  return NextResponse.json({ success: 'Account deleted' });
 }

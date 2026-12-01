@@ -1,9 +1,14 @@
 'use server';
 
 import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { createAdminSupabaseClient } from '@/lib/supabase/admin';
 import { redirect } from 'next/navigation';
 import { signUpSchema, signInSchema, forgotPasswordSchema, resetPasswordSchema } from '@/lib/validation/schemas';
 import { revalidatePath } from 'next/cache';
+
+function getAppUrl() {
+  return process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+}
 
 export async function signUp(formData: FormData) {
   const validated = signUpSchema.safeParse({
@@ -21,7 +26,7 @@ export async function signUp(formData: FormData) {
     email: validated.data.email,
     password: validated.data.password,
     options: {
-      emailRedirectTo: `${process.env.NEXT_PUBLIC_APP_URL}/auth/callback`,
+      emailRedirectTo: `${getAppUrl()}/callback`,
     },
   });
 
@@ -53,7 +58,7 @@ export async function signIn(formData: FormData) {
   }
 
   revalidatePath('/', 'layout');
-  redirect('/dashboard');
+  return { success: true };
 }
 
 export async function signOut() {
@@ -73,7 +78,7 @@ export async function forgotPassword(formData: FormData) {
 
   const supabase = createServerSupabaseClient();
   const { error } = await supabase.auth.resetPasswordForEmail(validated.data.email, {
-    redirectTo: `${process.env.NEXT_PUBLIC_APP_URL}/reset-password`,
+    redirectTo: `${getAppUrl()}/callback?next=/reset-password`,
   });
 
   if (error) {
@@ -113,11 +118,13 @@ export async function deleteAccount() {
     return { error: 'Not authenticated' };
   }
 
-  const { error } = await supabase.auth.admin.deleteUser(user.id);
+  const adminClient = createAdminSupabaseClient();
+  const { error } = await adminClient.auth.admin.deleteUser(user.id);
 
   if (error) {
     return { error: error.message };
   }
 
+  await supabase.auth.signOut();
   redirect('/');
 }

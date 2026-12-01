@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { exportUserData, deleteAccount } from '@/lib/account/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -118,7 +117,7 @@ export default function AccountSettingsPage() {
               </div>
 
               <div>
-                <Label htmlFor="delete-confirmation">Type "DELETE" to confirm</Label>
+                <Label htmlFor="delete-confirmation">Type &quot;DELETE&quot; to confirm</Label>
                 <Input
                   id="delete-confirmation"
                   value={deleteConfirmation}

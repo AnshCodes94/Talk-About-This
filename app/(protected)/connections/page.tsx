@@ -26,7 +26,7 @@ interface Connection {
     show_bio: boolean;
     show_interests: boolean;
     show_activity: boolean;
-    user_interests: Array<{ interest: { name: string; category: string } }>;
+    interests: Array<{ id?: string; name: string; category: string }>;
   } | null;
 }
 
@@ -136,7 +136,7 @@ export default function ConnectionsPage() {
           <h2 className="text-3xl font-bold mb-2 flex items-center gap-2">
             <Heart className="h-6 w-6" /> Your Connections
           </h2>
-          <p className="text-muted-foreground">People you've saved. Add private notes or generate conversation starters.</p>
+          <p className="text-muted-foreground">People you&apos;ve saved. Add private notes or generate conversation starters.</p>
         </div>
 
         {connections.length === 0 ? (
@@ -217,16 +217,16 @@ export default function ConnectionsPage() {
                           <p className="text-muted-foreground mt-2 line-clamp-2">{profile.bio}</p>
                         )}
 
-                        {showFields.interests && profile?.user_interests && profile.user_interests.length > 0 && (
+                        {showFields.interests && profile?.interests && profile.interests.length > 0 && (
                           <div className="flex flex-wrap gap-2 mt-3">
-                            {profile.user_interests.slice(0, 5).map((ui) => (
-                              <Badge key={ui.interest.name} variant="outline" className="text-xs">
-                                {ui.interest.name}
+                            {profile.interests.slice(0, 5).map((interest) => (
+                              <Badge key={interest.name} variant="outline" className="text-xs">
+                                {interest.name}
                               </Badge>
                             ))}
-                            {profile.user_interests.length > 5 && (
+                            {profile.interests.length > 5 && (
                               <Badge variant="outline" className="text-xs">
-                                +{profile.user_interests.length - 5} more
+                                +{profile.interests.length - 5} more
                               </Badge>
                             )}
                           </div>
