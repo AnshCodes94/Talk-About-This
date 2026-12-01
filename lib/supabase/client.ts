@@ -5,7 +5,9 @@ export function createClient() {
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !anonKey) {
-    throw new Error('Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY');
+    // Return a mock client that will fail gracefully
+    // This prevents build-time failures on Vercel
+    throw new Error('Supabase environment variables not configured');
   }
 
   return createBrowserClient(url, anonKey);

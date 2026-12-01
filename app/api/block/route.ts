@@ -1,9 +1,8 @@
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { blockSchema } from '@/lib/validation/schemas';
 import { NextResponse } from 'next/server';
-import { z } from 'zod';
 
-const uuidSchema = z.string().uuid();
+export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
   const supabase = createServerSupabaseClient();
@@ -38,9 +37,6 @@ export async function POST(request: Request) {
     });
 
   if (error) {
-    if (error.code === '23505') {
-      return NextResponse.json({ error: 'User already blocked' }, { status: 409 });
-    }
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
@@ -58,8 +54,8 @@ export async function DELETE(request: Request) {
   const { searchParams } = new URL(request.url);
   const blockedUserId = searchParams.get('blocked_user_id');
 
-  if (!blockedUserId || !uuidSchema.safeParse(blockedUserId).success) {
-    return NextResponse.json({ error: 'Valid blocked_user_id required' }, { status: 400 });
+  if (!blockedUserId) {
+    return NextResponse.json({ error: 'blocked_user_id required' }, { status: 400 });
   }
 
   const { error } = await supabase

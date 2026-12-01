@@ -69,6 +69,5 @@ export const config = {
   matcher: [
     '/((?!_next/static|_next/image|favicon.ico|.*\\.png$).*)',
   ],
-  // Run middleware in Edge runtime for better performance
-  runtime: 'edge',
+  runtime: 'experimental-edge',
 };
