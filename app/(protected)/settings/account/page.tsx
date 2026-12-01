@@ -59,17 +59,7 @@ export default function AccountSettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-xl font-bold">CommonGround</h1>
-          <nav className="flex items-center gap-4">
-            <a href="/dashboard" className="text-sm font-medium hover:underline">Dashboard</a>
-          </nav>
-        </div>
-      </header>
-
-      <main className="container mx-auto px-4 py-10 max-w-3xl">
+    <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <div className="mb-8">
           <h2 className="text-3xl font-bold mb-2">Account Settings</h2>
           <p className="text-muted-foreground">Manage your account data and preferences.</p>
@@ -158,7 +148,6 @@ export default function AccountSettingsPage() {
             </Card>
           </div>
         )}
-      </main>
-    </div>
+    </main>
   );
 }

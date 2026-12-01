@@ -34,19 +34,23 @@ function CallbackContent() {
   }, [searchParams, router]);
 
   return (
-    <div className="text-center">
-      <Loader2 className="h-8 w-8 animate-spin text-primary mx-auto mb-4" />
-      <p className="text-muted-foreground">Completing sign in...</p>
+    <div className="flex flex-col items-center justify-center py-12 text-center">
+      <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      <p className="mt-4 text-sm text-muted-foreground">Completing sign in...</p>
     </div>
   );
 }
 
 export default function AuthCallbackPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <Suspense fallback={<Loader2 className="h-8 w-8 animate-spin text-primary" />}>
-        <CallbackContent />
-      </Suspense>
-    </div>
+    <Suspense
+      fallback={
+        <div className="flex justify-center py-12">
+          <Loader2 className="h-6 w-6 animate-spin text-primary" />
+        </div>
+      }
+    >
+      <CallbackContent />
+    </Suspense>
   );
 }

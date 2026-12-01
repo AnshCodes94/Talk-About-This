@@ -128,7 +128,7 @@ export default function OnboardingPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex min-h-[60vh] items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
@@ -141,14 +141,7 @@ export default function OnboardingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-xl font-bold">CommonGround</h1>
-        </div>
-      </header>
-
-      <main className="container mx-auto px-4 py-10 max-w-2xl">
+    <main className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
             {steps.map((s, i) => (
@@ -401,7 +394,6 @@ export default function OnboardingPage() {
             </CardContent>
           </Card>
         )}
-      </main>
-    </div>
+    </main>
   );
 }

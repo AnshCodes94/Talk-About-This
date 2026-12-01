@@ -14,21 +14,7 @@ export default async function SettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/dashboard" className="text-xl font-bold">
-            CommonGround
-          </Link>
-          <nav className="flex items-center gap-4">
-            <Link href="/dashboard" className="text-sm font-medium hover:underline">
-              Dashboard
-            </Link>
-          </nav>
-        </div>
-      </header>
-
-      <main className="container mx-auto px-4 py-10 max-w-3xl">
+    <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <div className="mb-8">
           <h2 className="text-3xl font-bold mb-2">Settings</h2>
           <p className="text-muted-foreground">Manage your privacy, security, and account data.</p>
@@ -36,7 +22,7 @@ export default async function SettingsPage() {
 
         <div className="grid gap-4">
           <Link href="/settings/privacy">
-            <Card className="hover:border-primary/50 transition-colors">
+            <Card className="transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-glow">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Shield className="h-5 w-5" /> Privacy Settings
@@ -47,7 +33,7 @@ export default async function SettingsPage() {
           </Link>
 
           <Link href="/settings/security">
-            <Card className="hover:border-primary/50 transition-colors">
+            <Card className="transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-glow">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Lock className="h-5 w-5" /> Security Settings
@@ -58,7 +44,7 @@ export default async function SettingsPage() {
           </Link>
 
           <Link href="/settings/account">
-            <Card className="hover:border-primary/50 transition-colors">
+            <Card className="transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-glow">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <UserCog className="h-5 w-5" /> Account Data
@@ -68,7 +54,6 @@ export default async function SettingsPage() {
             </Card>
           </Link>
         </div>
-      </main>
-    </div>
+    </main>
   );
 }

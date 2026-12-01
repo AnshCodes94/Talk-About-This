@@ -113,25 +113,14 @@ export default function ConnectionsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex min-h-[60vh] items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-xl font-bold">CommonGround</h1>
-          <nav className="flex items-center gap-4">
-            <a href="/dashboard" className="text-sm font-medium hover:underline">Dashboard</a>
-            <a href="/discover" className="text-sm font-medium hover:underline">Discover</a>
-          </nav>
-        </div>
-      </header>
-
-      <main className="container mx-auto px-4 py-8 max-w-4xl">
+    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
         <div className="mb-8">
           <h2 className="text-3xl font-bold mb-2 flex items-center gap-2">
             <Heart className="h-6 w-6" /> Your Connections
@@ -162,7 +151,7 @@ export default function ConnectionsPage() {
               } : { display_name: false, bio: false, interests: false, activity: false };
 
               return (
-                <Card key={connection.id}>
+                <Card key={connection.id} className="transition-all duration-300 hover:border-primary/30 hover:shadow-soft">
                   <CardContent className="p-6">
                     <div className="flex gap-4">
                       <div className="h-16 w-16 rounded-full bg-muted/50 flex-shrink-0 overflow-hidden">
@@ -270,7 +259,6 @@ export default function ConnectionsPage() {
             })}
           </div>
         )}
-      </main>
-    </div>
+    </main>
   );
 }

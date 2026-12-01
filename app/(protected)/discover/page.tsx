@@ -189,27 +189,7 @@ function DiscoverContent() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/dashboard" className="text-xl font-bold">
-            CommonGround
-          </Link>
-          <nav className="flex items-center gap-4">
-            <Link href="/dashboard" className="text-sm font-medium hover:underline">
-              Dashboard
-            </Link>
-            <Link href="/connections" className="text-sm font-medium hover:underline">
-              Connections
-            </Link>
-            <Link href="/profile" className="text-sm font-medium hover:underline">
-              Profile
-            </Link>
-          </nav>
-        </div>
-      </header>
-
-      <main className="container mx-auto px-4 py-8 max-w-5xl">
+    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="mb-8">
           <h2 className="text-3xl font-bold mb-2 flex items-center gap-2">
             <Sparkles className="h-6 w-6 text-primary" /> Discover People
@@ -308,7 +288,7 @@ function DiscoverContent() {
         ) : (
           <div className="grid md:grid-cols-2 gap-6">
             {profiles.map(profile => (
-              <Card key={profile.user_id} className="flex flex-col">
+              <Card key={profile.user_id} className="flex flex-col transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-glow">
                 <CardContent className="p-6 flex-1 flex flex-col">
                   <div className="flex items-start justify-between gap-4 mb-3">
                     <div>
@@ -408,8 +388,7 @@ function DiscoverContent() {
             </Button>
           </div>
         )}
-      </main>
-    </div>
+    </main>
   );
 }
 
@@ -417,7 +396,7 @@ export default function DiscoverPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center">
+        <div className="flex min-h-[60vh] items-center justify-center">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
       }
